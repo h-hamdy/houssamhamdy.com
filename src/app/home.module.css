@@ -1,4 +1,6 @@
 .hero { display: grid; align-items: center; gap: 2rem; }
+.homeGreeting { white-space: nowrap; }
+.homeTitle { font-size: clamp(1.5rem, 7.8vw, 3rem); }
 .hero > nav { margin-top: 0; }
 @media (min-width: 768px) {
   .hero { grid-template-columns: minmax(0, 1fr) 16rem; column-gap: 2rem; row-gap: 1rem; }

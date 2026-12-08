@@ -18,8 +18,8 @@ export default async function HomePage() {
       >
         <div className="min-w-0">
           <p className="eyebrow mb-6">A personal engineering notebook</p>
-          <h1 id="introduction" className="page-title max-w-2xl">
-            Hi, I’m Houssam Hamdy.<br />
+          <h1 id="introduction" className={`page-title max-w-2xl ${styles.homeTitle}`}>
+            <span className={styles.homeGreeting}>Hi, I’m Houssam Hamdy.</span><br />
             <span className="font-normal italic text-primary">Welcome to my corner.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">

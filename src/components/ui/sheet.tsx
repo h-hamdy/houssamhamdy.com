@@ -25,7 +25,14 @@ function SheetContent({ className, children, ...props }: React.ComponentProps<ty
         {...props}
       >
         <div className="mb-10 flex justify-end">
-          <SheetClose asChild><Button variant="outline">Close menu <span aria-hidden="true">×</span></Button></SheetClose>
+          <SheetClose asChild>
+            <Button variant="outline" aria-label="Close menu" className="size-12 rounded-full p-0">
+              <span className="sr-only">Close menu</span>
+              <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </Button>
+          </SheetClose>
         </div>
         {children}
       </Dialog.Content>
