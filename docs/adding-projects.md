@@ -24,7 +24,7 @@ Repeated headings receive numbered IDs. Only `##` headings appear in the sidebar
 | categories | Required nonempty array from Full-stack, Backend, AI, Unix, Networking, DevOps, Graphics, Algorithms |
 | technologies | Required string array; can be empty only while draft |
 | status | completed, in-progress, production, archived |
-| startDate | Required ISO calendar date `YYYY-MM-DD`; `null` is allowed only for drafts |
+| startDate | Required ISO calendar date `YYYY-MM-DD` or `null` when unknown |
 | endDate | Optional ISO date or null, cannot precede startDate |
 | featured | Required boolean; controls homepage inclusion |
 | order | Required nonnegative integer; lower values appear first |
@@ -129,20 +129,18 @@ or remote MDX. The file loader and compiler use `server-only` boundaries.
 
 ## Publishing and featuring
 
-Set a verified startDate and stack, complete the case study, then set `draft: false`.
+Verify the technology stack and case study, then set `draft: false`. Keep `startDate: null` when the date is unknown.
 Use `featured: true` and `order` to feature it without editing the homepage.
 Set `draft: true` again to unpublish it and rebuild/redeploy. In development, drafts
-are previewable with a notice and noindex metadata. Production excludes them from
+are previewable with noindex metadata. Production excludes them from
 all getters, categories, homepage, related/previous/next navigation, static params,
 metadata and direct detail URLs (404). No draft-preview override exists in production.
 An invalid or unknown slug returns 404. Removing a published slug may require a
 separately configured redirect; none is invented automatically.
 
-The initial Paketfix and Webserv texts use the repository specification and approved
-UI reference only. Minishell has no verified technical source here. All three remain
-drafts; consequently a production build initially has an empty Projects index and
-no featured projects. This is intentional, rather than publishing incomplete claims.
-CRM's earlier UI mock has been removed as the requested initial collection changed.
+The owner has approved publication of all 12 current project case studies.
+Unknown start dates remain `null`. Future entries can still use `draft: true`
+during authoring.
 
 ## Verification
 

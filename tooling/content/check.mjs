@@ -20,7 +20,12 @@ assert.equal(parseProject(source,'paketfix').metadata.slug,'paketfix');
 assert.throws(()=>parseProject(source.replace(/^categories:.*$/m,'categories: [Production]'),'invalid-category'));
 assert.throws(()=>parseProject(source.replace(/^slug:.*$/m,'slug: ../escape'),'bad'));
 assert.throws(()=>parseProject(source.replace('startDate: null','startDate: 2025-02-30'),'date'));
-assert.throws(()=>parseProject(source.replace('draft: true','draft: false'),'publication'));
+assert.equal(parseProject(source,'published-with-unknown-date').metadata.draft,false);
+assert.equal(parseProject(source,'published-with-unknown-date').metadata.startDate,null);
+assert.throws(()=>parseProject(source.replace(/^technologies:.*$/m,'technologies: []'),'publication'));
+const draft = parseProject(source.replace(/^draft:.*$/m,'draft: true'),'draft');
+const published = parseProject(source,'published');
+assert.deepEqual(visibleProjects([draft,published],true),[published]);
 const directory=await mkdtemp(join(tmpdir(),'project-content-check-'));
 try{
  await writeFile(join(directory,'one.mdx'),source);await writeFile(join(directory,'two.mdx'),source);

@@ -4,7 +4,7 @@ Reviewed on December 8, 2026.
 
 ## Launch findings
 
-- All 12 project MDX files have `draft: true`. Production correctly excludes them from the Projects index, featured homepage projects, related projects, and detail routes. Publishing case studies requires the owner's content decision and verified metadata. This cleanup keeps the draft rules intact.
+- The owner subsequently approved publication of all 12 project case studies. They now use `draft: false`. Unknown start dates remain `null`, which the schema permits for published projects. Draft exclusion remains available for future unpublished work.
 - `/resume` is an accessible placeholder, although its navigation link was removed earlier. Decide whether to complete it or retire the route before launch.
 - Writing is retained at `/writing`, including its typed fixtures, filtering, empty state, and components. It is absent from global navigation and the homepage. Its metadata already prevents indexing. Article detail routes remain future work.
 - The owner confirmed that the contact form delivers messages successfully. Automated checks exercise native field validation. The server validates fields, checks configuration, uses an eight-second timeout, and provides an email fallback.

@@ -17,7 +17,7 @@ export const projectSchema = z.object({
  role: z.string().min(1).optional(), collaborators: z.array(z.string().min(1)).optional(),
  relatedArticles: z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).optional(), draft: z.boolean(),
 }).strict().superRefine((p, ctx) => {
- if(!p.draft && (!p.startDate || p.technologies.length === 0)) ctx.addIssue({code:"custom",message:"Published projects require a verified startDate and technology stack"});
+ if(!p.draft && p.technologies.length === 0) ctx.addIssue({code:"custom",message:"Published projects require a technology stack"});
  if(p.startDate && p.endDate && p.endDate < p.startDate) ctx.addIssue({code:"custom",message:"endDate precedes startDate"});
 });
 export type ProjectMetadata = z.infer<typeof projectSchema>;
