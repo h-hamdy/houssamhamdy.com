@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-label="Linux system monitoring flow">
+<style>
+@media (prefers-color-scheme: dark) {
+  rect { fill: #1e2a3b; stroke: #78869b; }
+  text { fill: #e6eaf1; }
+  rect[fill="#fff7ed"] { fill: #35291f; stroke: #d78a50; }
+  text[fill="#9a3412"] { fill: #f0bb93; }
+}
+</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#64748b" stroke-width="1.2"/></marker></defs>
+<g fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"><path d="M166 49V62H320V77"/><path d="M474 49V62H320V77"/><path d="M320 113V130"/><path d="M320 166V183"/><path d="M320 213V230"/></g>
+<g stroke="#94a3b8" stroke-width="1" fill="#fff"><rect x="20" y="13" width="292" height="36" rx="4"/><rect x="328" y="13" width="292" height="36" rx="4"/><rect x="180" y="78" width="280" height="35" rx="4"/><rect x="210" y="183" width="220" height="30" rx="4"/><rect x="180" y="231" width="280" height="30" rx="4"/></g>
+<rect x="180" y="131" width="280" height="35" rx="4" fill="#fff7ed" stroke="#cc5a17"/>
+<g font-family="system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#15233f"><text x="166" y="36">System resources · /proc</text><text x="474" y="36">Network · sessions · sudo logs</text><text x="320" y="101">Linux utilities · awk</text><text x="320" y="153" fill="#9a3412" font-family="monospace">monitoring.sh</text><text x="320" y="203" font-family="monospace">wall</text><text x="320" y="251">Logged-in terminals</text></g></svg>

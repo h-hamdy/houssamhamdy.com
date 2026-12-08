@@ -1,0 +1,48 @@
+---
+title: "CRM System"
+slug: "crm-system"
+description: "A full-stack customer relationship management application with configurable product tables, client records, administration, invoicing, and PDF generation."
+type: personal
+categories: [Full-stack, Backend]
+technologies: [TypeScript, React, NestJS, PostgreSQL, Prisma, Ant Design, Tailwind CSS, Vite, Docker, JWT, Argon2, jsPDF]
+status: completed
+startDate: "2024-06-09"
+endDate: "2024-11-07"
+featured: false
+order: 20
+role: "Full-stack Developer"
+github: "https://github.com/h-hamdy/CRM-project"
+draft: true
+---
+
+## Overview
+
+CRM System is a full-stack application I developed to bring customer records, configurable product information, billing, and user administration into a single workspace. It supports managing client details, preparing invoices, and exporting billing documents as PDFs.
+
+## The challenge
+
+The main challenge was designing a flexible data model for product records whose fields could be configured by users, while keeping customer information and invoice line items structured. The application also needed to connect administrative workflows, authentication, and billing calculations across the frontend and backend.
+
+## Architecture
+
+A React and TypeScript frontend communicates with a modular NestJS REST API through Axios. The backend separates authentication, users, clients, products, and bills into distinct modules. Prisma manages persistence in PostgreSQL, with a Docker Compose configuration for the development database. PDF documents are generated in the browser.
+
+<ArchitectureDiagram src="/projects/crm-system/diagrams/architecture.svg" alt="CRM architecture showing the React frontend, NestJS API modules, Prisma and PostgreSQL, and browser-side PDF generation." width={700} height={336} />
+
+## Technical implementation
+
+- **Client management:** Create, search, update, and delete customer records, including contact details, client type, and notes.
+- **Configurable product records:** Store column definitions separately from JSON row data, with queries by client name and invoice number.
+- **Billing:** Edit invoice line items, distinguish taxable and non-taxable rates, calculate subtotals and configurable sales tax, and persist invoice details and summaries.
+- **PDF generation:** Use jsPDF and AutoTable to export invoices with line items and calculated totals directly from the browser.
+- **Authentication and administration:** Hash passwords with Argon2, authenticate requests using JWT cookies, restrict account creation with an admin guard, and send account credentials by email.
+
+## Key decisions
+
+- **Hybrid data modeling:** Combine relational entities with JSON fields to support configurable product columns without changing the database schema for every new field.
+- **Domain-based modules:** Organize the REST API around customer, product, billing, and user responsibilities.
+- **Client-side document generation:** Generate PDF invoices directly from the billing interface without a dedicated document-rendering service.
+
+## What I learned
+
+Building this CRM strengthened my understanding of end-to-end business applications, flexible database schemas, authentication, and the relationship between frontend workflows and backend data models. It also highlighted the importance of server-side financial validation and consistent invoice persistence.

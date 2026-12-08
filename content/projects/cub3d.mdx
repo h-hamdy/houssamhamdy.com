@@ -1,0 +1,54 @@
+---
+title: "Cub3D"
+slug: "cub3d"
+description: "A first-person 3D maze renderer written in C, using grid-based raycasting, textured wall projection, and interactive player movement."
+type: academic
+categories: [Graphics, Algorithms]
+technologies: [C, MiniLibX, Raycasting, Make, macOS]
+status: completed
+startDate: "2023-01-08"
+endDate: "2023-01-26"
+featured: false
+order: 65
+organization: "1337 / 42 Network"
+role: "Developer"
+github: "https://github.com/h-hamdy/Cub3d"
+draft: true
+---
+
+## Overview
+
+Cub3D is a Wolfenstein 3D-inspired graphics project developed in C at 1337. It transforms a two-dimensional grid map into an interactive first-person environment using a custom raycasting renderer and MiniLibX for window management, image buffers, and input events.
+
+## The challenge
+
+The challenge was to create the illusion of three-dimensional space from a two-dimensional map without relying on a ready-made 3D engine. This required calculating wall intersections, correcting perspective distortion, projecting textures onto screen columns, and keeping player movement within the map.
+
+## Architecture
+
+The engine parses a `.cub` scene file containing a map, four directional wall textures, floor and ceiling colors, and the player's starting orientation. Player input updates the camera state. The raycaster then evaluates horizontal and vertical grid intersections, selects the nearest wall, and passes the hit data to the projection renderer. The resulting frame is drawn into a MiniLibX image buffer and presented in the window.
+
+<ArchitectureDiagram
+  src="/projects/cub3d/diagrams/architecture.svg"
+  alt="Cub3D rendering pipeline from map parsing and player state through grid intersections, wall projection, texture sampling, and MiniLibX image presentation."
+  width={680}
+  height={528}
+/>
+
+## Technical implementation
+
+- **Map parsing:** Read and validate `.cub` files, including map boundaries, player spawn, texture paths, and RGB color definitions.
+- **Raycasting:** Cast 1,056 rays across a 60-degree field of view, checking horizontal and vertical grid intersections and selecting the nearest wall hit for each screen column.
+- **Perspective projection:** Correct the ray distance using the cosine of the angle relative to the camera direction, reducing fisheye distortion before calculating projected wall height.
+- **Texture rendering:** Select north, south, east, or west XPM wall textures according to ray direction and sample texture coordinates for each projected column.
+- **Player interaction:** Implement keyboard movement, strafing, keyboard and mouse rotation, and axis-separated collision checks. Render a new 1,056 by 600 frame after relevant input events.
+
+## Key decisions
+
+- **Grid-based ray traversal:** Use horizontal and vertical intersections to find walls without testing every point along a ray.
+- **Column-based rendering:** Project one wall slice per screen column, using 32 by 32 pixel textures and a tile-based map.
+- **Direct image buffers:** Write pixels into MiniLibX image memory before presenting the completed frame, rather than issuing individual window drawing calls.
+
+## What I learned
+
+Cub3D connected mathematical concepts with real-time graphics. It strengthened my understanding of trigonometry, spatial algorithms, coordinate systems, perspective projection, and the relationship between low-level memory operations and the images displayed on screen.

@@ -1,0 +1,182 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.pageHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.headingCopy {
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: stretch;
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+  row-gap: 1.75rem;
+}
+
+.title { margin-top: 0; }
+
+.lede {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.underline {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-top: 0.5rem;
+  background: var(--primary);
+}
+
+.links {
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.contactLink {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.25rem;
+  height: 100%;
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.contactLink svg { width: 1.5rem; height: 1.5rem; }
+.contactLink > svg { color: var(--foreground); }
+.contactLink strong { display: block; font-size: 1rem; font-weight: 600; }
+.contactLink > span > span {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--muted-foreground);
+}
+.contactLink:hover strong { color: var(--primary); text-decoration: underline; text-underline-offset: 0.2em; }
+.email { font-family: var(--font-code), monospace; overflow-wrap: anywhere; }
+.arrow { color: var(--primary); font-size: 1.125rem; }
+
+.contactQr {
+  justify-self: end;
+  align-self: start;
+  padding: 0.375rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.contactQr img { display: block; width: clamp(5rem, 10vw, 7rem); height: auto; }
+
+.formPlacement { min-width: 0; }
+
+.form {
+  position: relative;
+  padding: clamp(1rem, 2vw, var(--grid-step));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.fields { display: grid; gap: 0.75rem; }
+.nameRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem; }
+.field { display: grid; min-width: 0; gap: 0.25rem; }
+.field label { font-size: 0.875rem; font-weight: 600; line-height: 1.5; }
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.field input::placeholder, .field textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
+.field input:hover, .field select:hover, .field textarea:hover,
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  border-color: var(--primary);
+}
+
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; }
+.field select { appearance: auto; }
+.field textarea { resize: vertical; }
+
+.formFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.sendButton {
+  --primary-hover: color-mix(in srgb, var(--primary) 65%, var(--accent-foreground));
+  border-radius: 0;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sendButton { transition-duration: 300ms; }
+}
+
+.status:empty,
+.status[data-tone="success"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.status {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+@media (width < 56rem) {
+  .pageHeading { grid-template-columns: minmax(0, 1fr) auto; }
+  .lede { white-space: normal; }
+  .content { grid-template-columns: minmax(0, 1fr); }
+  .links { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+}
+
+@media (width < 40rem) {
+  .pageHeading { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .links { grid-template-columns: minmax(0, 1fr); }
+  .contactQr img { width: 5rem; }
+  .title { font-size: clamp(2rem, 8vw, 2.25rem); }
+  .lede { max-width: 100%; font-size: 0.75rem; white-space: normal; }
+  .nameRow { grid-template-columns: minmax(0, 1fr); }
+  .sendButton { width: 100%; }
+}
+
+.sendIcon { width: 1rem; height: 1rem; }

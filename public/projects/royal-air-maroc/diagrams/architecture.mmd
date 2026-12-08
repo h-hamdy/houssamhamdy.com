@@ -1,0 +1,12 @@
+flowchart TD
+    D["Flight disruption"] --> G["GoMobile · Automated outbound call"]
+    G <-->|Voice conversation| P["Passenger"]
+    G <--> A["Conversational AI"]
+    A <--> F["Flight data APIs"]
+    A <--> V["ElevenLabs · Voice synthesis"]
+    A --> R["Alternative flights · Rebooking support"]
+    A --> I["AI conversation insights"]
+    R --> S["SMS rebooking link"]
+    classDef default fill:#ffffff,stroke:#94a3b8,color:#15233F
+    classDef accent fill:#fff7ed,stroke:#CC5A17,color:#9a3412
+    class A,V accent

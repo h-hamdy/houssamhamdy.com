@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 528" role="img" aria-label="Cub3D rendering architecture">
+<style>
+@media (prefers-color-scheme: dark) {
+  rect { fill: #1e2a3b; stroke: #78869b; }
+  text { fill: #e6eaf1; }
+  rect[fill="#fff7ed"] { fill: #35291f; stroke: #d78a50; }
+  text[fill="#9a3412"] { fill: #f0bb93; }
+}
+</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#94a3b8"/></marker></defs>
+<g fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round">
+<path d="M340 54V78" marker-end="url(#arrow)"/>
+<path d="M340 120V144" marker-end="url(#arrow)"/>
+<path d="M520 165H510" marker-end="url(#arrow)"/>
+<path d="M340 186V210" marker-end="url(#arrow)"/>
+<path d="M340 252V264H171V276" marker-end="url(#arrow)"/>
+<path d="M340 264H509V276" marker-end="url(#arrow)"/>
+<path d="M171 318V330H340V342" marker-end="url(#arrow)"/>
+<path d="M509 318V330H340"/>
+<path d="M340 384V408" marker-end="url(#arrow)"/>
+<path d="M340 450V474" marker-end="url(#arrow)"/>
+</g><g font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" text-anchor="middle">
+<rect x="170" y="12" width="340" height="42" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="340.0" y="38.0" fill="#15233F">.cub map · XPM textures</text>
+<rect x="170" y="78" width="340" height="42" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="340.0" y="104.0" fill="#15233F">Parse scene · Initialize camera</text>
+<rect x="170" y="144" width="340" height="42" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="340.0" y="170.0" fill="#15233F">Player state · Collision checks</text>
+<rect x="520" y="144" width="148" height="42" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="594.0" y="170.0" fill="#15233F">Keyboard · Mouse</text>
+<rect x="170" y="210" width="340" height="42" rx="5" fill="#fff7ed" stroke="#CC5A17"/>
+<text x="340.0" y="236.0" fill="#9a3412">Cast 1,056 rays · 60° FOV</text>
+<rect x="12" y="276" width="318" height="42" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="171.0" y="302.0" fill="#15233F">Horizontal intersections</text>
+<rect x="350" y="276" width="318" height="42" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="509.0" y="302.0" fill="#15233F">Vertical intersections</text>
+<rect x="170" y="342" width="340" height="42" rx="5" fill="#fff7ed" stroke="#CC5A17"/>
+<text x="340.0" y="368.0" fill="#9a3412">Nearest hit · Correct distance</text>
+<rect x="170" y="408" width="340" height="42" rx="5" fill="#fff7ed" stroke="#CC5A17"/>
+<text x="340.0" y="434.0" fill="#9a3412">Wall projection · Texture sampling</text>
+<rect x="170" y="474" width="340" height="42" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="340.0" y="500.0" fill="#15233F">MiniLibX image buffer · Window</text>
+</g></svg>

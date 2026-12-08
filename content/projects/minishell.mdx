@@ -1,0 +1,56 @@
+---
+title: "Minishell"
+slug: "minishell"
+description: "A Bash-inspired Unix shell written in C, implementing command parsing, pipelines, redirections, environment expansion, and process execution."
+type: academic
+categories: [Unix]
+technologies: [C, Unix, Make, GNU Readline]
+status: completed
+startDate: "2022-05-21"
+endDate: "2022-09-13"
+featured: false
+order: 60
+organization: "1337 / 42 Network"
+role: "Developer"
+github: "https://github.com/h-hamdy/minishell"
+draft: true
+---
+
+## Overview
+
+Minishell is a Bash-inspired command-line interpreter developed in C at 1337. It recreates selected Unix shell features, including interactive command input, pipelines, file redirections, environment variable expansion, and seven built-in commands.
+
+The project explores how a shell translates user input into processes and connects those processes through operating system interfaces.
+
+## The challenge
+
+The main challenge was translating raw command strings into executable instructions while accounting for quoted text, shell operators, environment variables, and invalid syntax. Execution also required coordinating child processes, file descriptors, signals, and exit statuses without losing the shell's own state.
+
+## Architecture
+
+The implementation separates parsing from execution. GNU Readline provides the interactive prompt and history. The parser validates quotes and operators, splits the input into pipeline stages, expands variables, and constructs a linked list of `t_cmd` structures containing arguments, executable paths, redirections, heredoc delimiters, and input/output descriptors.
+
+<ArchitectureDiagram
+  src="/projects/minishell/diagrams/architecture.svg"
+  alt="Minishell command flow from Readline through syntax validation, expansion and command structures to built-in or child-process execution."
+  width={620}
+  height={366}
+/>
+
+## Technical implementation
+
+- **Parsing and expansion:** Quote-aware pipeline splitting, syntax validation, environment lookup, and exit-status expansion (`$?`).
+- **Process execution:** Resolve command paths using `PATH`, launch external programs with `fork()` and `execve()`, and collect child exit statuses with `waitpid()`.
+- **Pipelines and redirections:** Connect commands using `pipe()` and `dup2()`, support input, output, append, and heredoc operators, and restore the shell's standard descriptors afterward.
+- **Built-in commands:** Implement `cd`, `echo`, `pwd`, `export`, `unset`, `env`, and `exit` alongside a mutable copy of the environment.
+- **Interactive behavior:** Use Readline history, handle `SIGINT` and `SIGQUIT`, and maintain exit status across commands.
+
+## Key decisions
+
+- **Structured command representation:** Store each pipeline stage in a `t_cmd` structure rather than interpreting raw strings during execution.
+- **Reusable C library:** Link Libft for string operations, memory utilities, and linked-list management.
+- **Explicit resource management:** Manage file descriptors, dynamically allocated command data, and child-process lifecycles directly.
+
+## What I learned
+
+Minishell helped me understand how Unix processes, pipes, file descriptors, and signals work together. Building a command interpreter also taught me how parsing decisions affect execution, why shell state matters, and how subtle edge cases can appear at the boundary between application code and the operating system.

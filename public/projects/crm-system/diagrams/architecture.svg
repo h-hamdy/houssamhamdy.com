@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 336" role="img" aria-label="CRM system architecture">
+  <style>
+  @media (prefers-color-scheme: dark) {
+    rect { fill: #1e2a3b; stroke: #78869b; }
+    text { fill: #e6eaf1; }
+    rect[fill="#fff7ed"] { fill: #35291f; stroke: #d78a50; }
+    text[fill="#9a3412"] { fill: #f0bb93; }
+  }
+  </style>
+  <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7" fill="none" stroke="#94a3b8" stroke-width="1.2"/></marker></defs>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.35" marker-end="url(#a)">
+    <path d="M350 48V94"/><path d="M444 28H500"/>
+    <path d="M350 136V153H91V174"/><path d="M350 136V153H263V174"/><path d="M350 136V153H437V174"/><path d="M350 136V153H609V174"/>
+    <path d="M91 210V226H350V244"/><path d="M263 210V226H350V244"/><path d="M437 210V226H350V244"/><path d="M609 210V226H350V244"/><path d="M350 280V297"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" text-anchor="middle" fill="#15233F" stroke-width="1.15">
+    <rect x="256" y="8" width="188" height="40" rx="4" fill="#fff" stroke="#94a3b8"/><text x="350" y="33">React · TypeScript</text>
+    <rect x="502" y="8" width="190" height="40" rx="4" fill="#fff" stroke="#94a3b8"/><text x="597" y="33">jsPDF · Invoice export</text>
+    <text x="350" y="77" font-size="11" fill="#64748b" stroke="none">REST · JWT cookie</text>
+    <rect x="262" y="96" width="176" height="40" rx="4" fill="#fff7ed" stroke="#CC5A17"/><text x="350" y="121" fill="#9a3412">NestJS API</text>
+    <rect x="8" y="174" width="166" height="36" rx="4" fill="#fff" stroke="#94a3b8"/><text x="91" y="197">Auth · Users</text>
+    <rect x="180" y="174" width="166" height="36" rx="4" fill="#fff" stroke="#94a3b8"/><text x="263" y="197">Clients</text>
+    <rect x="354" y="174" width="166" height="36" rx="4" fill="#fff" stroke="#94a3b8"/><text x="437" y="197">Products</text>
+    <rect x="526" y="174" width="166" height="36" rx="4" fill="#fff" stroke="#94a3b8"/><text x="609" y="197">Billing</text>
+    <rect x="275" y="244" width="150" height="36" rx="4" fill="#fff7ed" stroke="#CC5A17"/><text x="350" y="267" fill="#9a3412">Prisma</text>
+    <rect x="263" y="298" width="174" height="32" rx="4" fill="#fff" stroke="#94a3b8"/><text x="350" y="318">PostgreSQL</text>
+  </g>
+</svg>

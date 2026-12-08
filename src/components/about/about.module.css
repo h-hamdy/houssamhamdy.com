@@ -1,0 +1,44 @@
+.layout { min-width: 0; }
+.layout > :first-child { margin-top: 0; }
+.content { margin-top: 2rem; }
+.introduction { max-width: 70ch; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 3px; background: var(--surface); font-size: 1rem; line-height: 1.85; }
+.introduction p + p { margin-top: 1.5rem; }
+.introduction p:last-child { font-family: var(--font-source-serif), Georgia, serif; font-size: 1.25rem; line-height: 1.6; }
+.footer { margin-top: 1.5rem; font-size: .875rem; color: var(--muted-foreground); }
+.sectionHeading { font-family: var(--font-source-serif), Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; line-height: 1.3; }
+.experienceHeader, .description { max-width: 64ch; font-size: .9375rem; }
+.description { margin-top: .75rem; line-height: 1.7; color: var(--muted-foreground); }
+.entries { max-width: 70ch; margin-top: 1.5rem; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.entries > li { padding-block: 1.5rem; border-bottom: 1px solid var(--border); }
+.entryTitle { font-family: var(--font-source-serif), Georgia, serif; font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+
+.certificateCard {
+  display: block;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border));
+  border-top: 3px solid var(--primary);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  box-shadow: 0 2px 6px var(--scrim);
+}
+.certificateTitle { color: var(--primary-hover); }
+.certificateCard:is(:hover, :focus-visible) { border-color: var(--primary); }
+.certificateCard:is(:hover, :focus-visible) .certificateTitle { text-decoration: underline; text-underline-offset: .2em; }
+
+.employmentHeader {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .875rem;
+  row-gap: .375rem;
+  align-items: start;
+}
+.employmentHeader > img { grid-column: 1; grid-row: 1 / span 2; }
+.employmentHeader > div { grid-column: 2; min-width: 0; }
+.employmentHeader .entryTitle { font-size: clamp(1.125rem, 2.5vw, 1.375rem); line-height: 1.3; text-wrap: pretty; }
+.employmentHeader > div > p { margin-top: .25rem; line-height: 1.5; }
+.employmentDates { grid-column: 2; font-family: var(--font-code), monospace; font-size: .6875rem; line-height: 1.6; color: var(--muted-foreground); }
+@media (min-width: 768px) {
+  .employmentHeader { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
+  .employmentHeader > img { grid-row: 1; }
+  .employmentDates { grid-column: 3; grid-row: 1; text-align: right; font-size: .75rem; }
+}

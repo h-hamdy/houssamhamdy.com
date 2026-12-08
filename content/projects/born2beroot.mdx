@@ -1,0 +1,58 @@
+---
+title: "Born2beroot"
+slug: "born2beroot"
+description: "A Linux system administration project exploring virtualization, server security, logical volume management, and automated system monitoring."
+type: academic
+categories: [Unix, DevOps]
+technologies: [Linux, Debian, Bash, SSH, UFW, LVM, Cron, AppArmor]
+status: completed
+startDate: null
+featured: false
+order: 85
+organization: "1337 / 42 Network"
+role: "Developer"
+github: "https://github.com/h-hamdy/born2beroot"
+draft: true
+---
+
+## Overview
+
+Born2beroot is a Linux system administration project from 1337 focused on configuring a virtualized server and understanding the operating system beneath an application.
+
+The project covers remote administration, access control, firewall policies, logical volume management, and system monitoring through Bash scripting.
+
+## The challenge
+
+The objective was to understand how to administer a Linux server with a minimal installation, controlled privileges, persistent storage, and visibility into its runtime state. Rather than building an application, the project focused on the environment in which applications run.
+
+## Architecture
+
+The project documentation covers a virtualized Linux environment with SSH for remote access, UFW for network filtering, sudo and AppArmor for access control, and LVM for storage management.
+
+The repository's monitoring script collects operating system metrics using command-line utilities and broadcasts a formatted report to logged-in terminals using `wall`.
+
+<ArchitectureDiagram
+  src="/projects/born2beroot/diagrams/architecture.svg"
+  alt="Bash monitoring pipeline collecting Linux system metrics and sudo activity, formatting them with command-line utilities, and broadcasting the report with wall."
+  width={640}
+  height={270}
+/>
+
+## Technical implementation
+
+- **System monitoring:** Collect CPU, memory, disk usage, CPU load, boot time, LVM usage, TCP connections, logged-in users, network addresses, and sudo command activity.
+- **Shell scripting:** Combine utilities such as `lscpu`, `free`, `df`, `mpstat`, `lsblk`, `netstat`, and `awk` through pipelines and command substitution.
+- **Terminal reporting:** Broadcast the consolidated system report with `wall`.
+- **Server administration:** Explore SSH, UFW, password policies, sudo, AppArmor, LVM, and cron through the project's documented system-administration workflow.
+
+## Key decisions
+
+- **Minimal dependencies:** Use native Linux utilities and Bash rather than a separate monitoring application.
+- **Privilege separation:** Treat administrative access and network exposure as explicit system configuration concerns.
+- **Automation:** Consolidate system health information into a reusable monitoring script suitable for scheduled execution.
+
+## What I learned
+
+Born2beroot introduced me to the operational side of software engineering: Linux administration, virtualization, permissions, networking, storage, and shell automation.
+
+It helped me understand how server configuration and resource visibility influence the reliability of the applications running on top of the operating system.

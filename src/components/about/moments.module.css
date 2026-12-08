@@ -1,0 +1,40 @@
+.page { min-width: 0; }
+:global(.site-container):has(.page) { max-width: 72rem; }
+.header { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.header h1, .copy h2 { font-family: var(--font-source-serif), Georgia, serif; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+.header h1 { font-size: clamp(1.875rem, 3.5vw, 2.25rem); }
+.header p { margin-top: .75rem; color: var(--muted-foreground); font-size: .9375rem; line-height: 1.65; }
+.list { margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2.5rem; padding-block: 2.5rem; }
+.photo { position: relative; min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--primary); border-radius: 3px; background: var(--surface); box-shadow: 0 4px 14px color-mix(in srgb, var(--foreground) 16%, transparent); }
+.photo img { object-fit: cover; object-position: center; }
+.copy { min-width: 0; }
+.copy h2 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); text-wrap: balance; }
+.copy p { margin-top: 1rem; font-size: .9375rem; line-height: 1.75; color: var(--foreground-soft); }
+:global([data-theme="dark"]) .copy p { color: var(--muted-foreground); }
+.copy > a { display: inline-block; margin-top: 1rem; font-size: .875rem; }
+.date { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; margin-bottom: .875rem; font-family: var(--font-code), monospace; text-transform: uppercase; font-size: .75rem; color: var(--muted-foreground); }
+.copy .pending { color: var(--muted-foreground); font-size: .875rem; }
+@media (min-width: 768px) {
+  .photo { align-self: stretch; aspect-ratio: auto; min-height: clamp(20rem, 28vw, 26rem); }
+  .row:nth-child(even) .photo { grid-column: 2; grid-row: 1; }
+  .row:nth-child(even) .copy { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 767px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.75rem; }
+  .copy h2 { text-wrap: pretty; }
+}
+
+
+.date::before { content: ""; width: 1.5rem; height: 2px; margin-right: .25rem; background: var(--primary); }
+.copy h2 { margin-bottom: 1.25rem; }
+.copy p + p { margin-top: .875rem; }
+.copy .personLink {
+  color: var(--primary-hover);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+.copy .personLink:hover { text-decoration-color: currentColor; }
+.copy p .personLink { font-weight: 600; }

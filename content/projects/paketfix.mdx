@@ -1,0 +1,84 @@
+---
+title: "Paketfix"
+slug: "paketfix"
+description: "A production last-mile delivery platform supporting logistics operations in Austria."
+type: professional
+categories: [Full-stack, Backend]
+technologies: [Next.js, NestJS, TypeScript, PostgreSQL, Prisma, Redis, BullMQ, Docker, Nginx]
+status: production
+startDate: null
+endDate: null
+website: "https://paketfix.app/"
+demo: "https://paketfix.vercel.app/"
+featured: true
+order: 1
+role: "Full-stack Engineer & Co-maintainer"
+draft: true
+---
+
+## Overview
+
+Paketfix is a last-mile delivery management platform operating in Austria. It centralizes shipment management, dispatching, delivery missions, route management, and package tracking.
+
+As a full-stack engineer and co-maintainer, I contribute to the application's development, backend architecture, and production infrastructure.
+
+The platform is actively used to support real-world logistics operations.
+
+<Figure
+  src="/projects/paketfix/screenshots/route-management.webp"
+  alt="Paketfix route management interface with an Austria map and delivery stops grouped by route."
+  caption="Route planning and delivery management in Paketfix."
+  width={1772}
+  height={1338}
+/>
+
+## The challenge
+
+Managing last-mile delivery involves coordinating shipments, dispatchers, drivers, and operational workflows within a single system.
+
+The challenge was to build a maintainable platform capable of managing interconnected logistics operations, processing background workloads, and maintaining consistent shipment data throughout the delivery lifecycle.
+
+## Architecture
+
+Paketfix follows a modular architecture that separates the frontend, backend, persistent storage, and asynchronous processing.
+
+<ArchitectureDiagram
+  src="/projects/paketfix/diagrams/architecture.svg"
+  alt="Next.js connects through Nginx to the NestJS API and business modules. PostgreSQL stores data; Redis and BullMQ coordinate workers, Gotenberg PDF generation, generated files and job status."
+/>
+
+- **Next.js:** Operational dashboards and user interfaces.
+- **NestJS:** REST APIs and business logic.
+- **PostgreSQL & Prisma:** Relational data management.
+- **Redis & BullMQ:** Asynchronous job processing.
+- **Docker & Nginx:** Production deployment and service management.
+
+## Technical implementation
+
+The platform supports several interconnected logistics workflows:
+
+- Shipment creation, management, and bulk imports.
+- Delivery missions and route management.
+- Package scanning and shipment history.
+- PDF shipping label generation.
+- Role-oriented operational dashboards.
+- Asynchronous backend processing through message queues.
+
+The backend uses BullMQ and Redis to separate background workloads from the HTTP request-response lifecycle.
+
+The production environment runs on a Linux server with Docker-managed services and Nginx as the reverse proxy.
+
+## Key decisions
+
+- **Modular backend:** Separate business domains to keep the application maintainable as it grows.
+- **Relational database:** Use PostgreSQL to manage relationships between shipments, users, and delivery operations.
+- **Asynchronous processing:** Introduce message queues to decouple background workloads from API requests.
+- **Containerization:** Maintain consistent service boundaries and simplify production deployment.
+
+## What I learned
+
+Working on Paketfix deepened my understanding of software architecture in a real production environment.
+
+It gave me practical experience with asynchronous processing, relational data modeling, operational workflows, and infrastructure maintenance.
+
+More importantly, it reinforced the importance of building software around actual business operations rather than treating technical implementation as an isolated problem.

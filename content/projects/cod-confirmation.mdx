@@ -1,0 +1,54 @@
+---
+title: "Automated COD Confirmation"
+slug: "cod-confirmation"
+description: "A Google Sheets add-on that automates cash-on-delivery order confirmation through Moroccan Darija voice calls, keypad responses, and synchronized order statuses."
+type: professional
+categories: [AI, Backend]
+technologies: [Google Apps Script, Google Sheets API, TypeScript, NestJS, REST APIs, ElevenLabs, DTMF, TTS]
+status: completed
+startDate: null
+featured: true
+order: 3
+organization: "GoMobile Africa"
+role: "Software Engineer"
+draft: true
+---
+
+## Overview
+
+Automated COD Confirmation is a Google Sheets add-on I worked on at GoMobile Africa to simplify cash-on-delivery order confirmation for merchants. It connects merchant spreadsheets to GoMobile's voice communication platform, enabling automated calls in Moroccan Darija and recording customer responses directly in the order sheet.
+
+Merchants can launch confirmation campaigns from a sidebar without leaving their existing spreadsheet workflow.
+
+## The challenge
+
+Merchants handling cash-on-delivery orders often need to contact customers manually before dispatching shipments. The challenge was to automate this repetitive workflow while handling unanswered calls, customer decisions, and status updates in a familiar interface.
+
+## Architecture
+
+The Google Apps Script add-on reads order data from the spreadsheet and submits confirmation calls through GoMobile's API. Voice prompts generated using ElevenLabs guide customers through a keypad-based interaction. The communication platform handles call outcomes, while the add-on synchronizes order statuses back to Google Sheets. A separate provisioning workflow supports merchant account setup and API access.
+
+<ArchitectureDiagram
+  src="/projects/cod-confirmation/diagrams/architecture.svg"
+  alt="Google Sheets add-on submitting confirmation calls to GoMobile, using ElevenLabs voice prompts and customer keypad responses, with retry handling and order status synchronization."
+  width={700}
+  height={350}
+/>
+
+## Technical implementation
+
+- **Spreadsheet integration:** Build a Google Apps Script sidebar for reading order rows, launching confirmation campaigns, and displaying updated results.
+- **Voice automation:** Integrate GoMobile's outbound calling capabilities with ElevenLabs-generated Moroccan Darija voice prompts.
+- **DTMF responses:** Let customers confirm an order or indicate a problem using their phone keypad, without requiring a smartphone application.
+- **Retry and status handling:** Support repeat attempts for unanswered calls and distinguish confirmed orders, negative responses, and unsuccessful call outcomes.
+- **Account provisioning:** Separate merchant onboarding and API access from the spreadsheet-side workflow.
+
+## Key decisions
+
+- **Spreadsheet-native experience:** Keep order confirmation inside the merchant's existing tool rather than requiring a separate CRM.
+- **Localized voice interaction:** Use Moroccan Darija prompts and keypad input to keep customer interactions simple and accessible.
+- **Platform integration:** Reuse GoMobile's communication infrastructure instead of building telephony and call orchestration from scratch.
+
+## What I learned
+
+This project strengthened my understanding of communication APIs, asynchronous workflows, and the integration of voice automation into everyday business tools. It also showed me how localization, merchant onboarding, and reliable outcome tracking can be as important as the automation itself.

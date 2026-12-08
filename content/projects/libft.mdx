@@ -1,0 +1,61 @@
+---
+title: "Libft"
+slug: "libft"
+description: "A reusable C library implementing standard library functions, memory operations, string manipulation, and linked lists from scratch."
+type: academic
+categories: [Algorithms]
+technologies: [C, Make, Unix]
+status: completed
+startDate: "2021-11-01"
+featured: false
+order: 90
+organization: "1337 / 42 Network"
+role: "Developer"
+github: "https://github.com/h-hamdy/42-cursus-libft"
+draft: true
+---
+
+## Overview
+
+Libft was one of my first projects at 1337. I built a reusable C library containing 43 functions, covering memory manipulation, string processing, character classification, type conversion, file descriptor output, and linked lists.
+
+The library is compiled into a static archive (`libft.a`) that can be linked into other C programs.
+
+## The challenge
+
+The goal was to recreate commonly used C library functions without relying on their existing implementations. This required working directly with pointers, byte buffers, dynamic memory, and null-terminated strings while respecting each function's expected behavior.
+
+## Architecture
+
+The library exposes its public API through `libft.h`, with individual functions implemented in separate C files. A Makefile compiles the source files into object files and packages them into a static library using `ar`.
+
+The core library contains 34 functions, with nine additional linked-list functions available through the bonus build target.
+
+## Technical implementation
+
+- **Memory operations:** Byte-level copying, initialization, comparison, and allocation. `ft_memmove` selects a copying direction to accommodate overlapping memory regions.
+- **String processing:** Bounded copying, searching, splitting, trimming, concatenation, and integer-to-string conversion.
+- **Data structures:** Singly linked lists with generic `void *` content and function-pointer callbacks for iteration, transformation, and cleanup.
+- **File descriptor output:** Character, string, and integer output through the Unix `write()` system interface.
+
+The generic linked-list structure is defined as:
+
+```c
+typedef struct s_list
+{
+    void          *content;
+    struct s_list *next;
+} t_list;
+```
+
+## Key decisions
+
+- **Static linking:** Package reusable functions into `libft.a` instead of duplicating source code across projects.
+- **Generic data structures:** Use `void *` and callbacks to keep linked-list operations independent of the stored data type.
+- **Strict compilation:** Enable `-Wall -Wextra -Werror` to catch compiler warnings during development.
+
+## What I learned
+
+Building Libft helped me understand what happens behind everyday library functions. It introduced me to explicit memory ownership, pointer arithmetic, function pointers, and the C compilation and linking process.
+
+It also taught me why edge cases matter, especially overlapping memory, integer overflow, and allocation failures.

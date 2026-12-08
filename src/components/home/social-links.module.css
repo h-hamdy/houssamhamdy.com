@@ -1,0 +1,10 @@
+.socials { display: flex; align-items: center; margin-top: 1.5rem; }
+.link { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding-inline: 1rem; color: var(--foreground); font-size: .875rem; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+.link:first-child { padding-left: 0; }
+.link:last-child { padding-right: 0; }
+.link + .link::before { content: ""; position: absolute; left: 0; top: 50%; height: 20px; border-left: 1px solid var(--border); transform: translateY(-50%); }
+.link svg { flex: 0 0 auto; width: 20px; height: 20px; }
+.link:hover span { text-decoration: underline; text-underline-offset: .2em; }
+.link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (width < 640px) { .link { gap: .375rem; padding-inline: .75rem; font-size: .8125rem; } .link svg { width: 18px; height: 18px; } }
+@media (forced-colors: active) { .link { color: LinkText; } }

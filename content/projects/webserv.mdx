@@ -1,0 +1,57 @@
+---
+title: "Webserv"
+slug: "webserv"
+description: "An HTTP/1.1 web server built from scratch in C++, exploring TCP sockets, non-blocking I/O, configurable routing, and CGI execution."
+type: academic
+categories: [Networking, Unix]
+technologies: [C++, TCP/IP, HTTP, POSIX, CGI, PHP, Python, Make]
+status: completed
+startDate: "2023-05-19"
+endDate: "2023-08-03"
+featured: false
+order: 50
+organization: "1337 / 42 Network"
+role: "Software Developer (Team Project)"
+github: "https://github.com/h-hamdy/Webserv"
+draft: true
+---
+
+## Overview
+
+Webserv is a team project from 1337 implementing an HTTP/1.1 web server from scratch in C++. It handles TCP connections, parses HTTP requests, serves static files, processes uploads, and executes dynamic PHP and Python content through CGI.
+
+My contributions focused on HTTP request parsing, request body handling, server matching, and CGI integration.
+
+## The challenge
+
+The challenge was to implement the mechanisms normally hidden behind web frameworks: managing multiple client connections, reconstructing requests across socket reads, resolving configured routes, and generating valid HTTP responses while coordinating file and process operations.
+
+## Architecture
+
+The server loads an Nginx-inspired configuration defining listening addresses, server names, location rules, and error pages. A socket loop uses non-blocking TCP sockets and `select()`, with request and response objects indexed by client file descriptor. Incoming data passes through HTTP parsing and host/location matching before dispatch to file handling, uploads, or CGI. A response builder produces headers and chunked output, retaining unsent bytes for subsequent writes.
+
+<ArchitectureDiagram
+  src="/projects/webserv/diagrams/architecture.svg"
+  alt="Webserv request lifecycle from TCP sockets and HTTP parsing through configured routing, file operations or CGI, and chunked HTTP responses."
+  width={700}
+  height={420}
+/>
+
+## Technical implementation
+
+- **Socket management:** Create IPv4 TCP listening sockets using `socket()`, `bind()`, and `listen()`, accept clients, and configure sockets with `O_NONBLOCK`.
+- **HTTP parsing:** Accumulate headers across reads, extract the request line, headers and query string, and handle POST bodies using Content-Length or chunked transfer decoding.
+- **Routing and configuration:** Match the host, port and URL location; configure document roots, allowed methods, redirects, index files, directory listings, upload paths and error pages.
+- **Request handling:** Implement GET, POST and DELETE workflows, including static file delivery, upload storage, file deletion and directory listing.
+- **CGI execution:** Launch PHP or Python interpreters with `fork()` and `execve()`, pass request metadata through environment variables, redirect input/output through file descriptors, and check child completion using `waitpid()` with `WNOHANG`.
+- **Response generation:** Build HTTP status lines, MIME headers and chunked responses, with buffering for partial socket writes.
+
+## Key decisions
+
+- **Event-loop approach:** Explore connection multiplexing through non-blocking sockets rather than creating a thread for each client.
+- **Per-client state:** Maintain separate request and response objects keyed by socket descriptor to preserve progress between reads and writes.
+- **Configuration-driven behavior:** Separate routing and resource policies from the server's networking code.
+
+## What I learned
+
+Webserv helped me understand the relationship between TCP streams, HTTP message framing, file descriptors and process execution. It also highlighted how partial reads, partial writes, shared state and error handling affect the correctness of network servers.

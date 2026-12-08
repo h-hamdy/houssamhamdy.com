@@ -1,0 +1,64 @@
+---
+title: "Inception"
+slug: "inception"
+description: "A multi-container web infrastructure built with custom Docker images, service networking, persistent storage, and automated configuration."
+type: academic
+categories: [DevOps, Unix]
+technologies: [Docker, Docker Compose, Linux, Debian, Bash, Nginx, WordPress, PHP, MariaDB, Redis, Node.js, Express, OpenSSL, Make, cAdvisor, Adminer, FTP]
+status: completed
+startDate: "2023-02-12"
+endDate: "2023-04-12"
+featured: false
+order: 80
+organization: "1337 / 42 Network"
+role: "Developer"
+github: "https://github.com/h-hamdy/Inception"
+draft: true
+---
+
+## Overview
+
+Inception is a containerized web infrastructure I built at 1337 to explore how applications, databases, networking, and operating system services work together.
+
+The project defines eight services through Docker Compose, using custom Dockerfiles based on Debian rather than preconfigured application images.
+
+## The challenge
+
+The goal was to build a reproducible hosting environment by configuring each service individually. This involved managing container lifecycles, inter-service communication, TLS, persistent data, and automated service initialization.
+
+## Architecture
+
+Nginx receives HTTPS requests and forwards PHP execution to WordPress through FastCGI. WordPress uses MariaDB for persistent application data and Redis for object caching.
+
+All eight services share a Docker network. Two host-backed named volumes persist WordPress files and database data. Additional containers provide database administration, FTP access, resource monitoring, and a separate static website.
+
+| Service | Responsibility |
+| --- | --- |
+| Nginx | HTTPS entry point and FastCGI gateway |
+| WordPress / PHP-FPM | Application execution |
+| MariaDB | Relational database |
+| Redis | Object caching |
+| Adminer | Database administration |
+| vsftpd | FTP access to shared files |
+| cAdvisor | Container resource monitoring |
+| Node.js / Express | Static website hosting |
+
+## Technical implementation
+
+- **Custom images:** Individual Dockerfiles install dependencies and configure each service on a Debian base image.
+- **HTTPS and FastCGI:** Nginx uses a self-signed OpenSSL certificate, TLS 1.3, and forwards PHP requests to PHP-FPM on port 9000.
+- **Service initialization:** Shell scripts configure MariaDB and initialize WordPress, including its Redis caching plugin.
+- **Persistent storage:** Host-backed named volumes retain application files and database data across container recreation.
+- **Orchestration:** Docker Compose defines service dependencies, networking, port mappings, and restart policies. A Makefile simplifies stack management.
+
+## Key decisions
+
+- **Service separation:** Run each infrastructure component in its own container to keep responsibilities and configurations independent.
+- **Persistent volumes:** Separate durable data from the container lifecycle.
+- **Declarative infrastructure:** Keep image definitions and service configuration in version-controlled files to make the environment reproducible.
+
+## What I learned
+
+Inception gave me a practical understanding of containerization, Linux service management, networking, and application deployment.
+
+It taught me to think beyond application code and understand the infrastructure responsible for running it, including service dependencies, storage, configuration, and operational visibility.

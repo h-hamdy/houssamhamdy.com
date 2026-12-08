@@ -1,0 +1,56 @@
+---
+title: "Dining Philosophers"
+slug: "dining-philosophers"
+description: "A C implementation of the classic synchronization problem, exploring POSIX threads, mutexes, processes, and semaphores."
+type: academic
+categories: [Unix, Algorithms]
+technologies: [C, Unix, Make, POSIX Threads, Mutexes, Semaphores]
+status: completed
+startDate: "2022-07-05"
+endDate: "2022-08-16"
+featured: false
+order: 75
+organization: "1337 / 42 Network"
+role: "Developer"
+github: "https://github.com/h-hamdy/philo"
+draft: true
+---
+
+## Overview
+
+Dining Philosophers is a concurrency project I developed in C at 1337. It models philosophers sharing a limited number of forks while repeatedly eating, sleeping, and thinking.
+
+I explored two approaches to synchronization: POSIX threads with mutexes and a bonus implementation using separate processes with named semaphores.
+
+## The challenge
+
+Each philosopher needs two forks to eat, but neighboring philosophers compete for the same resources. The challenge is coordinating access to those resources while tracking meal deadlines and avoiding starvation, deadlocks, and race conditions.
+
+## Architecture
+
+Both implementations accept the philosopher count, time-to-die, time-to-eat, time-to-sleep, and an optional meal target. In the mandatory version, philosopher routines use threads and individually locked forks, with shared meal counters and timestamps. The bonus version creates a process per philosopher, a local routine thread, and a shared counting semaphore for the fork pool.
+
+<ArchitectureDiagram
+  src="/projects/dining-philosophers/diagrams/architecture.svg"
+  alt="Dining Philosophers comparing thread-based mutex synchronization with process-based semaphore synchronization and monitoring."
+  width={560}
+  height={300}
+/>
+
+## Technical implementation
+
+- **Thread-based model:** Use `pthread_create()` and a mutex per fork, with circular indexing to identify neighboring forks.
+- **Process-based model:** Use `fork()` to create philosopher processes and named semaphores to coordinate fork acquisition, state updates, and console output.
+- **Lifecycle:** Acquire two forks, update the last-meal timestamp, eat, release resources, sleep, and think.
+- **Timing and monitoring:** Use `gettimeofday()` and short `usleep()` intervals for millisecond-based timing, with checks for starvation and optional meal-count termination.
+- **Event logging:** Protect timestamped console messages with a mutex or semaphore, depending on the implementation.
+
+## Key decisions
+
+- **Two synchronization models:** Compare shared-memory threads with process-based synchronization through named semaphores.
+- **Explicit resource ownership:** Model forks as individually locked resources in one version and as a shared resource pool in the other.
+- **State tracking:** Maintain meal counts and timestamps separately from the philosopher lifecycle.
+
+## What I learned
+
+This project taught me how scheduling, shared resources, and synchronization primitives interact. It also showed me that using locks alone does not guarantee correct concurrency: thread joining, lock ordering, starvation detection, and process cleanup must be designed together.

@@ -1,0 +1,24 @@
+{
+  "theme": "base",
+  "fontFamily": "Inter, system-ui, sans-serif",
+  "themeVariables": {
+    "fontSize": "16px",
+    "lineColor": "#64748b",
+    "textColor": "#15233f",
+    "edgeLabelBackground": "transparent"
+  },
+  "flowchart": {
+    "htmlLabels": false,
+    "nodeSpacing": 12,
+    "rankSpacing": 20,
+    "padding": 8,
+    "diagramPadding": 8,
+    "curve": "linear",
+    "useMaxWidth": true,
+    "wrappingWidth": 110,
+    "minNodeWidth": 40
+  },
+  "look": "classic",
+  "htmlLabels": false,
+  "themeCSS": ".node .label-container {stroke-width:1px!important;} .edgePath path,.flowchart-link {stroke-width:1px!important;} @media (prefers-color-scheme:dark) { .node .label-container {fill:#1e2a3b!important;stroke:#78869b!important;} .node text,.node.default tspan,.node .label,.cluster-label text,.edgeLabel text {fill:#e6eaf1!important;color:#e6eaf1!important;} .node.async .label-container {fill:#35291f!important;stroke:#d78a50!important;} .node.async text,.node.async tspan {fill:#f0bb93!important;} .cluster rect {fill:#192536!important;stroke:#64748b!important;} .flowchart-link {stroke:#94a3b8!important;} .marker {fill:#94a3b8!important;stroke:#94a3b8!important;} .edgeLabel rect,.labelBkg {fill:transparent!important;background:transparent!important;} }"
+}

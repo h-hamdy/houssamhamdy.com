@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 366" role="img" aria-label="Minishell command execution flow">
+<style>
+@media (prefers-color-scheme: dark) {
+  rect { fill: #1e2a3b; stroke: #78869b; }
+  text { fill: #e6eaf1; }
+  rect[fill="#fff7ed"] { fill: #35291f; stroke: #d78a50; }
+  text[fill="#9a3412"] { fill: #f0bb93; }
+}
+</style>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#94a3b8"/></marker></defs>
+<g fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"><path d="M310 42V56"/><path d="M310 94V108"/><path d="M310 146V160"/><path d="M310 198V212"/><path d="M310 250V258H157V266"/><path d="M310 250V258H463V266"/><path d="M157 304V312H310V322"/><path d="M463 304V312H310V322"/><path d="M477 341H609V23H477" stroke-dasharray="5 4"/></g>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14" text-anchor="middle" fill="#15233f" stroke-width="1.2">
+<rect x="143" y="4" width="334" height="38" rx="5" fill="#fff" stroke="#94a3b8"/><text x="310" y="28">Readline · Input &amp; history</text>
+<rect x="143" y="56" width="334" height="38" rx="5" fill="#fff" stroke="#94a3b8"/><text x="310" y="80">Syntax validation · Pipeline split</text>
+<rect x="143" y="108" width="334" height="38" rx="5" fill="#fff" stroke="#94a3b8"/><text x="310" y="132">Variable expansion · PATH lookup</text>
+<rect x="143" y="160" width="334" height="38" rx="5" fill="#fff7ed" stroke="#cc5a17"/><text x="310" y="184" fill="#9a3412">Linked list · t_cmd</text>
+<rect x="143" y="212" width="334" height="38" rx="5" fill="#fff7ed" stroke="#cc5a17"/><text x="310" y="236" fill="#9a3412">Heredocs · Pipes · Redirections</text>
+<rect x="36" y="266" width="242" height="38" rx="5" fill="#fff" stroke="#94a3b8"/><text x="157" y="290">Built-in dispatch</text>
+<rect x="342" y="266" width="242" height="38" rx="5" fill="#fff" stroke="#94a3b8"/><text x="463" y="290">fork() · execve()</text>
+<rect x="143" y="322" width="334" height="38" rx="5" fill="#fff" stroke="#94a3b8"/><text x="310" y="346">Restore descriptors · Exit status</text>
+</g></svg>

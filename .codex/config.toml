@@ -1,0 +1,20 @@
+# Project-only MCP configuration. No credentials. Restart Codex after changes.
+# cwd must be updated if this repository is relocated.
+[mcp_servers.next-devtools]
+command = "/home/hussam/houssamhamdy.com/tooling/agents/node_modules/.bin/next-devtools-mcp"
+cwd = "/home/hussam/houssamhamdy.com"
+enabled = false
+startup_timeout_sec = 60
+# Disabled: 0.4.2 pins vulnerable @modelcontextprotocol/sdk 1.25.2.
+
+[mcp_servers.context7]
+command = "/home/hussam/houssamhamdy.com/tooling/agents/node_modules/.bin/context7-mcp"
+cwd = "/home/hussam/houssamhamdy.com"
+env_vars = ["CONTEXT7_API_KEY"]
+startup_timeout_sec = 60
+
+[mcp_servers.shadcn]
+command = "/home/hussam/houssamhamdy.com/tooling/agents/node_modules/.bin/shadcn"
+args = ["mcp"]
+cwd = "/home/hussam/houssamhamdy.com"
+startup_timeout_sec = 60

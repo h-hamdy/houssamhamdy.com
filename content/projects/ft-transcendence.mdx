@@ -1,0 +1,54 @@
+---
+title: "Ft_Transcendence"
+slug: "ft-transcendence"
+description: "A real-time multiplayer Pong platform with social features, chat rooms, matchmaking, and two-factor authentication."
+type: academic
+categories: [Full-stack, Networking]
+technologies: [TypeScript, React, NestJS, PostgreSQL, Prisma, Socket.IO, Tailwind CSS, Vite, Docker, Docker Compose, OAuth2, JWT, p5.js]
+status: completed
+startDate: "2023-08-23"
+endDate: "2023-11-06"
+featured: false
+order: 30
+organization: "1337 / 42 Network"
+role: "Full-stack Developer (Team Project)"
+github: "https://github.com/h-hamdy/ft_transcendence"
+draft: true
+---
+
+## Overview
+
+Ft_Transcendence is a multiplayer Pong platform developed as a team project at 1337. It combines real-time gameplay with direct messaging, group chat, friendships, player profiles, and match history. My contributions included chat interfaces, room settings, notifications, and authentication-related improvements.
+
+## The challenge
+
+The challenge was to integrate a responsive multiplayer game and social features within a single application. Gameplay requires frequent state updates, while chat and account management require persistent data, access checks, and coordination between connected users.
+
+## Architecture
+
+A React frontend uses HTTP requests for account and social workflows, with separate Socket.IO connections for gameplay and chat. NestJS maintains game state in memory, handles real-time events, and accesses PostgreSQL through Prisma. A p5.js canvas renders game coordinates received from the backend. Docker Compose defines the frontend, backend, and database services.
+
+<ArchitectureDiagram
+  src="/projects/ft-transcendence/diagrams/architecture.svg"
+  alt="React frontend communicating with NestJS through REST and separate game and chat Socket.IO gateways, with in-memory game state and Prisma-backed PostgreSQL persistence."
+  width={700}
+  height={330}
+/>
+
+## Technical implementation
+
+- **Real-time gameplay:** Server-side ball and paddle state, timed matches, matchmaking, friend challenges, and a rule-based bot opponent. The browser requests game coordinates and scores over Socket.IO and renders them with p5.js.
+- **Messaging and moderation:** Direct messages and group rooms, including public, private, and password-protected rooms. Membership checks, hashed room passwords, administrator privileges, muting, banning, and blocked-user filtering support room management.
+- **Authentication:** 42 OAuth login, JWT cookies, and optional TOTP-based two-factor authentication with QR code enrollment.
+- **Social features:** Friend requests, online and in-game presence, game invitations, match history, achievements, and Elo-style rating updates.
+- **Persistence:** Prisma models represent users, friendships, rooms, messages, membership roles, matches, and achievements in PostgreSQL.
+
+## Key decisions
+
+- **Server-side game state:** Keep simulation state on the backend and separate it from browser rendering.
+- **Separate communication channels:** Use distinct game and chat Socket.IO paths alongside HTTP endpoints for account and room operations.
+- **Event-driven notifications:** Use NestJS events to connect friend requests, game invitations, and presence changes to real-time notifications.
+
+## What I learned
+
+Working on Ft_Transcendence taught me how to build interfaces around asynchronous events, manage real-time communication, and connect frontend interactions with backend access controls. It also reinforced the importance of clear module boundaries and coordinating changes across a shared codebase.

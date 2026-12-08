@@ -1,0 +1,56 @@
+---
+title: "Royal Air Maroc — AI Flight Assistance"
+slug: "royal-air-maroc"
+description: "An AI-powered voice assistant for proactive passenger communication, flight disruption assistance, and rebooking support."
+type: professional
+categories: [AI, Backend]
+technologies: [ElevenLabs, REST APIs, AI Voice Agents, STT, TTS]
+status: completed
+startDate: null
+featured: true
+order: 2
+organization: "GoMobile Africa"
+role: "Software Engineer"
+draft: true
+---
+
+## Overview
+
+Developed at GoMobile Africa for Royal Air Maroc, this project explored how AI-powered voice assistants could improve passenger communication during flight disruptions.
+
+Instead of relying entirely on manual customer support, the solution proactively calls affected passengers, explains the disruption, offers alternative flight dates, and supports the rebooking process through a natural voice conversation. AI also extracts insights from passenger interactions.
+
+The demonstration was developed for the Royal Air Maroc Digital Open Innovation 2025 program. GoMobile’s solution was selected among six winners and later led to a commercial agreement with the airline.
+
+## The challenge
+
+Flight disruptions require airlines to communicate with affected passengers, understand their preferences, and coordinate alternative travel arrangements. The challenge was to connect flight information, automated telephony, and conversational AI into a single passenger assistance workflow.
+
+## Architecture
+
+The solution integrates flight data APIs with GoMobile's communication platform and an AI voice assistant powered by ElevenLabs. Passenger speech is processed to understand requests, propose available alternatives, and guide the passenger toward rebooking. Conversation insights provide additional context for follow-up.
+
+<ArchitectureDiagram
+  src="/projects/royal-air-maroc/diagrams/architecture.svg"
+  alt="AI flight assistance workflow connecting flight data, GoMobile calls, ElevenLabs voice responses, rebooking assistance, and conversation insights."
+  width={680}
+  height={392}
+/>
+
+## Technical implementation
+
+- **Flight data integration:** Retrieve relevant flight information and alternative travel options through APIs.
+- **Automated outbound calls:** Use GoMobile's communication platform to proactively contact affected passengers.
+- **Conversational AI:** Process passenger speech and deliver natural voice responses using speech recognition and ElevenLabs text-to-speech.
+- **Rebooking assistance:** Present alternative flight dates, collect passenger preferences, and provide SMS links to continue the rebooking process.
+- **Conversation insights:** Extract useful information from passenger interactions using AI.
+
+## Key decisions
+
+- **Proactive communication:** Initiate assistance rather than waiting for passengers to contact customer support.
+- **API-grounded conversations:** Use flight information and available alternatives to support the assistant's responses.
+- **Separation of responsibilities:** Combine GoMobile's communication infrastructure, voice AI, and flight data integrations as distinct parts of the workflow.
+
+## What I learned
+
+This project gave me practical experience integrating conversational AI with real business workflows. It strengthened my understanding of voice automation, external API integration, and the importance of grounding AI responses in operational data when assisting customers.

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" role="img" aria-labelledby="desc">
+  <style>
+  @media (prefers-color-scheme: dark) {
+    rect { fill: #1e2a3b; stroke: #78869b; }
+    text { fill: #e6eaf1; }
+    g[fill="#fff7ed"] rect { fill: #35291f; stroke: #d78a50; }
+    g[fill="#9a3412"] text { fill: #f0bb93; }
+  }
+  </style>
+  <title id="desc">COD confirmation logical architecture</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#94a3b8" stroke-width="1.5"/></marker></defs>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M350 54V91" marker-start="url(#arrow)"/>
+    <path d="M184 114H234" stroke-dasharray="5 4"/>
+    <path d="M350 137V179"/>
+    <path d="M212 202H234"/>
+    <path d="M466 202H538" marker-start="url(#arrow)"/>
+    <path d="M350 225V277"/>
+    <path d="M234 300H222V151H246V137"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.2" fill="#ffffff">
+    <rect x="234" y="8" width="232" height="46" rx="5"/>
+    <rect x="8" y="91" width="176" height="46" rx="5"/>
+    <rect x="8" y="179" width="204" height="46" rx="5"/>
+    <rect x="538" y="179" width="154" height="46" rx="5"/>
+    <rect x="234" y="277" width="232" height="46" rx="5"/>
+  </g>
+  <g fill="#fff7ed" stroke="#CC5A17" stroke-width="1.3"><rect x="234" y="91" width="232" height="46" rx="5"/><rect x="234" y="179" width="232" height="46" rx="5"/></g>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" text-anchor="middle" fill="#15233F">
+    <text x="350" y="36">Google Sheets · Orders</text>
+    <text x="96" y="110">Merchant</text><text x="96" y="125">provisioning</text>
+    <text x="110" y="198">ElevenLabs</text><text x="110" y="213">Darija prompts</text>
+    <text x="615" y="207">Customer</text>
+    <text x="350" y="296">Call outcomes</text><text x="350" y="311">Retry handling</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" text-anchor="middle" fill="#9a3412"><text x="350" y="119">Apps Script · Add-on</text><text x="350" y="207">GoMobile · Voice API</text></g>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" fill="#64748b">
+    <text x="360" y="76">Read / update</text><text x="360" y="160">Launch campaign</text>
+    <text x="502" y="192" text-anchor="middle">DTMF</text><text x="360" y="254">Call results</text>
+    <text x="214" y="263" transform="rotate(-90 214 263)">Sync status</text>
+  </g>
+</svg>

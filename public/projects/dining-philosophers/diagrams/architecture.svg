@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Thread and process synchronization models">
+<style>
+@media (prefers-color-scheme: dark) {
+  rect { fill: #1e2a3b; stroke: #78869b; }
+  text { fill: #e6eaf1; }
+  rect[fill="#fff7ed"] { fill: #35291f; stroke: #d78a50; }
+  text[fill="#9a3412"] { fill: #f0bb93; }
+}
+</style>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#94a3b8" stroke-width="1"/></marker></defs>
+<path d="M280 43 V54 H140 V65" fill="none" stroke="#94a3b8" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M280 43 V54 H420 V65" fill="none" stroke="#94a3b8" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M140 103 V124" fill="none" stroke="#94a3b8" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M420 103 V124" fill="none" stroke="#94a3b8" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M140 162 V174 H280 V186" fill="none" stroke="#94a3b8" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M420 162 V174 H280 V186" fill="none" stroke="#94a3b8" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M280 224 V235 H140 V247" fill="none" stroke="#94a3b8" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M280 224 V235 H420 V247" fill="none" stroke="#94a3b8" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="166" y="5" width="228" height="38" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+<text x="280.0" y="28.0" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#15233F">Simulation parameters</text>
+<rect x="20" y="65" width="240" height="38" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+<text x="140.0" y="88.0" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#15233F">POSIX threads</text>
+<rect x="300" y="65" width="240" height="38" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+<text x="420.0" y="88.0" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#15233F">Bonus · Processes</text>
+<rect x="20" y="124" width="240" height="38" rx="4" fill="#fff7ed" stroke="#CC5A17"/>
+<text x="140.0" y="147.0" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#9a3412">Per-fork mutexes</text>
+<rect x="300" y="124" width="240" height="38" rx="4" fill="#fff7ed" stroke="#CC5A17"/>
+<text x="420.0" y="147.0" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#9a3412">Named semaphores</text>
+<rect x="100" y="186" width="360" height="38" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+<text x="280.0" y="209.0" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#15233F">Acquire forks · Eat · Sleep · Think</text>
+<rect x="20" y="247" width="240" height="38" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+<text x="140.0" y="270.0" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#15233F">Meal counts · Deadline checks</text>
+<rect x="300" y="247" width="240" height="38" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+<text x="420.0" y="270.0" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle" fill="#15233F">Synchronized event logs</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "houssamhamdy-agent-tooling",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Repository-scoped agent tooling; separate from application dependencies",
+  "dependencies": {
+    "next-devtools-mcp": "0.4.2",
+    "@upstash/context7-mcp": "4.9.1",
+    "shadcn": "4.23.1"
+  }
+}

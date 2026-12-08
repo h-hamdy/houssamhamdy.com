@@ -1,0 +1,6 @@
+.portrait { width: min(100%, clamp(11rem, 56vw, 14rem)); margin-inline: auto; }
+@media (min-width: 768px) { .portrait { width: 100%; max-width: 16rem; } }
+@media (min-width: 1024px) { .portrait { max-width: 18rem; } }
+/* Ignore the source PNG's transparent margins when aligning the visible portrait. */
+.imageFrame { position: relative; aspect-ratio: 891 / 1421; overflow: hidden; }
+.image { position: absolute; width: 115.0393%; max-width: none; height: auto; left: -11.2233%; top: -7.9521%; }

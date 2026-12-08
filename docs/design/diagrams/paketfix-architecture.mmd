@@ -1,0 +1,32 @@
+flowchart TD
+    UI["Next.js · Frontend"]
+    NG["Nginx"]
+    API["NestJS · REST API"]
+
+    UI <-->|HTTPS| NG
+    NG <--> API
+
+    subgraph Modules["Business modules"]
+        S["Shipments"]
+        R["Routes & Missions"]
+        I["Excel Imports"]
+        L["Shipping Labels"]
+    end
+
+    API --> Modules
+    Modules <--> DB[("PostgreSQL")]
+    I --> Q
+    L --> Q
+    Q[("Redis · BullMQ")]
+    Q --> W["Background Workers"]
+    W --> PDF["Gotenberg · PDF Engine"]
+    W --> DB
+    PDF --> W
+    W --> F["Generated Files"]
+    API <-->|Job status| Q
+    API --> F
+
+    classDef default fill:#ffffff,stroke:#94a3b8,color:#15233F,stroke-width:1px
+    classDef async fill:#fff7ed,stroke:#CC5A17,color:#9a3412
+    class Q,W,PDF async
+    style Modules fill:#f8fafc,stroke:#cbd5e1
