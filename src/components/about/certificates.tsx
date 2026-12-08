@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/external-arrow";
 import Image from "next/image";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
@@ -75,7 +76,7 @@ export async function Certificates() {
       )}
       <p className={styles.footer}>
         <a className="text-link" href="https://www.linkedin.com/in/houssam-hamdy/details/certifications/">
-          View certifications on LinkedIn <span aria-hidden="true">↗</span>
+          View certifications on LinkedIn <span aria-hidden="true"><ExternalArrow /></span>
         </a>
       </p>
     </section>

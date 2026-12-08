@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/external-arrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "@/components/about/about.module.css";
@@ -12,6 +13,6 @@ export default function AboutPage() {
       <p>I built this little corner of the internet to document my learning journey, write articles about the different technologies and concepts I explore, and share what I learn along the way. Writing helps me organise my thoughts and deepen my understanding, while giving me something to come back to when I inevitably forget things. You&apos;ll also find some of my projects, personal thoughts, and memorable experiences here.</p>
       <p>Glad you&apos;re here, btw! 👋</p>
     </div>
-    <p className={styles.footer}>Have something in common? <Link href="/contact" className="text-link">Say hey <span aria-hidden="true">↗</span></Link></p>
+    <p className={styles.footer}>Have something in common? <Link href="/contact" className="text-link">Say hey <span aria-hidden="true"><ExternalArrow /></span></Link></p>
   </>;
 }

@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/external-arrow";
 import { TechnologyStack } from "@/components/technologies/technology-stack";
 import { TableOfContents } from "@/components/mdx/table-of-contents";
 import type { Metadata } from "next";
@@ -26,7 +27,7 @@ export default async function ProjectPage({params}:Props){
  <p className="project-header-description">{p.description}</p>
 
  <div className="mt-6"><p className="mb-2 text-sm font-semibold">Technologies</p>{p.technologies.length ? <TechnologyStack technologies={p.technologies}/> : <p className="text-sm">Awaiting verification</p>}</div>
- <div className="project-header-links" aria-label="Project links">{p.website&&<a className="project-header-link" href={p.website}>{p.title} website <span aria-hidden="true">↗</span></a>}{p.demo&&<a className="project-header-link" href={p.demo}>{p.title} application <span aria-hidden="true">↗</span></a>}{p.github&&<a className="project-header-link" href={p.github}>GitHub <span aria-hidden="true">↗</span></a>}</div>
+ <div className="project-header-links" aria-label="Project links">{p.website&&<a className="project-header-link" href={p.website}>{p.title} website <span aria-hidden="true"><ExternalArrow /></span></a>}{p.demo&&<a className="project-header-link" href={p.demo}>{p.title} application <span aria-hidden="true"><ExternalArrow /></span></a>}{p.github&&<a className="project-header-link" href={p.github}>GitHub <span aria-hidden="true"><ExternalArrow /></span></a>}</div>
  </div>
 
  <dl className="project-header-metadata mt-6 grid gap-3 text-sm sm:grid-cols-2">

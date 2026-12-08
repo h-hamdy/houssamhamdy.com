@@ -1,8 +1,10 @@
 "use client";
 
+import { ExternalArrow } from "@/components/ui/external-arrow";
+
 import Link from "next/link";
 import { navigation } from "@/config/navigation";
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 interface MobileNavigationProps {
@@ -15,13 +17,12 @@ interface MobileNavigationProps {
 export default function MobileNavigation({ open, onOpenChange, pathname, onReturnFocus }: MobileNavigationProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent id="mobile-navigation-dialog" onCloseAutoFocus={event => {
+      <SheetContent id="mobile-navigation-dialog" aria-describedby={undefined} onCloseAutoFocus={event => {
         event.preventDefault();
         onReturnFocus();
       }}>
-        <SheetTitle className="font-editorial text-3xl font-semibold">Explore the notebook</SheetTitle>
-        <SheetDescription className="mt-2 text-sm text-muted-foreground">Work, experiences, and a little about me.</SheetDescription>
-        <nav aria-label="Mobile navigation" className="mt-8">
+        <SheetTitle className="sr-only">Navigation</SheetTitle>
+        <nav aria-label="Mobile navigation">
           <ul className="divide-y divide-border">
             {navigation.map(({ href, label }) => {
               const active = href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
@@ -30,7 +31,7 @@ export default function MobileNavigation({ open, onOpenChange, pathname, onRetur
                   <SheetClose asChild>
                     <Link href={href} aria-current={active ? "page" : undefined}
                       className={cn("flex min-h-14 items-center justify-between py-3 text-lg", active && "font-semibold text-primary underline underline-offset-8")}>
-                      {label}<span aria-hidden="true">↗</span>
+                      {label}<span aria-hidden="true"><ExternalArrow /></span>
                     </Link>
                   </SheetClose>
                 </li>

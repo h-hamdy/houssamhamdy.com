@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/external-arrow";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { contact } from "@/config/contact";
@@ -35,28 +36,28 @@ export default function ContactPage() {
             <a href={contact.github} className={styles.contactLink}>
               <ContactIcon kind="github" />
               <span><strong>GitHub</strong><span>Check out my code and projects.</span></span>
-              <span className={styles.arrow} aria-hidden="true">↗</span>
+              <span className={styles.arrow} aria-hidden="true"><ExternalArrow /></span>
             </a>
           </li>
           <li>
             <a href={contact.linkedin} className={styles.contactLink}>
               <ContactIcon kind="linkedin" />
               <span><strong>LinkedIn</strong><span>Let’s connect professionally.</span></span>
-              <span className={styles.arrow} aria-hidden="true">↗</span>
+              <span className={styles.arrow} aria-hidden="true"><ExternalArrow /></span>
             </a>
           </li>
           <li>
             <a href={contact.discord} className={styles.contactLink}>
               <ContactIcon kind="discord" />
               <span><strong>Discord</strong><span>Let’s chat on Discord.</span></span>
-              <span className={styles.arrow} aria-hidden="true">↗</span>
+              <span className={styles.arrow} aria-hidden="true"><ExternalArrow /></span>
             </a>
           </li>
           <li>
             <a href={contact.leetcode} className={styles.contactLink}>
               <ContactIcon kind="leetcode" />
               <span><strong>LeetCode</strong><span>View my coding practice profile.</span></span>
-              <span className={styles.arrow} aria-hidden="true">↗</span>
+              <span className={styles.arrow} aria-hidden="true"><ExternalArrow /></span>
             </a>
           </li>
         </ul>

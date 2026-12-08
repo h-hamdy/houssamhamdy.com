@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/external-arrow";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -84,7 +85,7 @@ export default async function MomentsPage() {
                 )}
                 {preview.postUrl && (
                   <a className="text-link" href={preview.postUrl}>
-                    {preview.postLabel ?? "View LinkedIn post"} <span aria-hidden="true">↗</span>
+                    {preview.postLabel ?? "View LinkedIn post"} <span aria-hidden="true"><ExternalArrow /></span>
                   </a>
                 )}
               </div>

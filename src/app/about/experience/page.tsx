@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/external-arrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "@/components/about/about.module.css";
@@ -47,6 +48,6 @@ export default function ExperiencePage() {
         </ul>
       </li>
     </ul>
-    <p className={styles.footer}><Link href="/projects" className="text-link">Explore the project case studies <span aria-hidden="true">↗</span></Link></p>
+    <p className={styles.footer}><Link href="/projects" className="text-link">Explore the project case studies <span aria-hidden="true"><ExternalArrow /></span></Link></p>
   </section>;
 }

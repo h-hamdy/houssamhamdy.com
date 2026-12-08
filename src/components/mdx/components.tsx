@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/external-arrow";
 import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
 import { isValidElement } from "react";
@@ -33,7 +34,7 @@ export function Figure({ src, alt, caption, size = "full", width, height }: {
 export function ArchitectureDiagram(props:ComponentProps<typeof Figure>) {return <Figure {...props}/>;}
 export function Terminal({children}:{children:string}) {return <div className="code-block"><div className="code-toolbar">Terminal output</div><pre><code>{children}</code></pre></div>;}
 export function Video({src,title,poster}:{src:string;title:string;poster?:string}) {return <figure><video controls preload="metadata" src={src} poster={poster} aria-label={title}/><figcaption>{title}</figcaption></figure>;}
-export const mdxComponents={pre:CodeBlock,Callout,Figure,ArchitectureDiagram,Terminal,Video,TechnologyBadge,TechnologyStack,
+export const mdxComponents={ExternalArrow,pre:CodeBlock,Callout,Figure,ArchitectureDiagram,Terminal,Video,TechnologyBadge,TechnologyStack,
  table:(props:ComponentProps<"table">)=><div className="mdx-table"><table {...props}/></div>,
  img:(props:ComponentProps<"img">)=><img {...props} loading="lazy"/>,
 };

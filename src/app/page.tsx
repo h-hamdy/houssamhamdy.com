@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/ui/external-arrow";
 import Image from "next/image";
 import { getFeaturedProjects } from "@/lib/content/projects";
 import { ProjectsList } from "@/components/projects/projects-list";
@@ -27,7 +28,7 @@ export default async function HomePage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild>
-              <Link href="/about">More about me <span aria-hidden="true">↗</span></Link>
+              <Link href="/about">More about me <span aria-hidden="true"><ExternalArrow /></span></Link>
             </Button>
             <Button asChild variant="outline"><Link href="/projects">View projects</Link></Button>
           </div>
@@ -44,7 +45,7 @@ export default async function HomePage() {
             <p className={styles.projectsDescription}>Selected engineering projects, with the problems, decisions, and implementation behind each one.</p>
           </div>
           <Link href="/projects" className={styles.projectsLink}>
-            All projects <span aria-hidden="true">↗</span>
+            All projects <span aria-hidden="true"><ExternalArrow /></span>
           </Link>
         </header>
         {featuredProjects.length > 0
@@ -60,7 +61,7 @@ export default async function HomePage() {
             <p className={styles.projectsDescription}>People, places, and experiences that have shaped my journey, with a few stories to remember.</p>
           </div>
           <Link href="/about/moments" className={styles.projectsLink}>
-            All moments <span aria-hidden="true">↗</span>
+            All moments <span aria-hidden="true"><ExternalArrow /></span>
           </Link>
         </header>
         <Link href="/about/moments/toubkal" className={styles.momentPreview}>
