@@ -1,4 +1,5 @@
 import { ExternalArrow } from "@/components/ui/external-arrow";
+import { ImageViewer } from "./image-viewer";
 import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
 import { isValidElement } from "react";
@@ -23,10 +24,10 @@ export function Figure({ src, alt, caption, size = "full", width, height }: {
  const optimize = width && height && src.startsWith("/") && !/\.svg(?:[?#]|$)/i.test(src);
  return (
   <figure className={size === "compact" ? "mdx-figure-compact" : undefined}>
-   {optimize ? (
+   <ImageViewer src={src} alt={alt}>{optimize ? (
     <Image src={src} alt={alt} width={width} height={height}
      sizes={size === "compact" ? "(min-width: 456px) 416px, calc(100vw - 40px)" : "(min-width: 800px) 720px, calc(100vw - 40px)"} />
-   ) : <img src={src} alt={alt} width={width} height={height} loading="lazy" />}
+   ) : <img src={src} alt={alt} width={width} height={height} loading="lazy" />}</ImageViewer>
    {caption && <figcaption>{caption}</figcaption>}
   </figure>
  );
@@ -36,5 +37,5 @@ export function Terminal({children}:{children:string}) {return <div className="c
 export function Video({src,title,poster}:{src:string;title:string;poster?:string}) {return <figure><video controls preload="metadata" src={src} poster={poster} aria-label={title}/><figcaption>{title}</figcaption></figure>;}
 export const mdxComponents={ExternalArrow,pre:CodeBlock,Callout,Figure,ArchitectureDiagram,Terminal,Video,TechnologyBadge,TechnologyStack,
  table:(props:ComponentProps<"table">)=><div className="mdx-table"><table {...props}/></div>,
- img:(props:ComponentProps<"img">)=><img {...props} loading="lazy"/>,
+ img:(props:ComponentProps<"img">)=> typeof props.src === "string" ? <ImageViewer src={props.src} alt={props.alt ?? ""}><img {...props} loading="lazy"/></ImageViewer> : <img {...props} loading="lazy"/>,
 };

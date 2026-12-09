@@ -41,7 +41,8 @@ export function CategoryFilterViewport({ children, selected }: { children: React
   return <div className={styles.frame} data-overflow-start={edges.start} data-overflow-end={edges.end}>
     <div ref={viewport} className={styles.viewport} onFocusCapture={event => {
       const link = event.target.closest("a");
-      if (viewport.current && link) revealLink(viewport.current, link);
+      // Pointer focus happens before click; moving the link here can cancel a tap.
+      if (viewport.current && link?.matches(":focus-visible")) revealLink(viewport.current, link);
     }}>{children}</div>
   </div>;
 }

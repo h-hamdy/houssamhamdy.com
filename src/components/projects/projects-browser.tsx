@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { ProjectFilters } from "./project-filters";
 import { ProjectsEmptyState } from "./projects-empty-state";
@@ -17,15 +17,20 @@ export function ProjectsBrowser({ categories, entries }: {
   entries: readonly ProjectEntry[];
 }) {
   const searchParams = useSearchParams();
-  const selected = categories.find(category => category.toLowerCase() === searchParams.get("category")) ?? "All";
+  const urlCategory = categories.find(category => category.toLowerCase() === searchParams.get("category")) ?? "All";
+  const [selected, setSelected] = useState(urlCategory);
+  useEffect(() => setSelected(urlCategory), [urlCategory]);
   const visible = selected === "All" ? entries : entries.filter(entry => entry.categories.includes(selected));
 
   function selectCategory(category: string) {
-    if (category === selected) return;
+    setSelected(category);
     const url = new URL(window.location.href);
     if (category === "All") url.searchParams.delete("category");
     else url.searchParams.set("category", category.toLowerCase());
-    window.history.pushState(null, "", url.pathname + url.search + url.hash);
+    const nextUrl = url.pathname + url.search + url.hash;
+    if (nextUrl !== window.location.pathname + window.location.search + window.location.hash) {
+      window.history.pushState(null, "", nextUrl);
+    }
   }
 
   return (

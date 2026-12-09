@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import { ContactSuccessDialog } from "./contact-success-dialog";
 import { sendContactMessage } from "@/app/contact/actions";
 import { Button } from "@/components/ui/button";
 import { contactTopics } from "@/config/contact-topics";
@@ -11,6 +12,8 @@ export function ContactForm() {
   const [statusTone, setStatusTone] = useState<"success" | "error" | null>(null);
   const [ready, setReady] = useState(false);
   const [sending, setSending] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const submitButton = useRef<HTMLButtonElement>(null);
 
   // Prevent native submission of personal data before hydration.
   useEffect(() => setReady(true), []);
@@ -29,6 +32,7 @@ export function ContactForm() {
         form.reset();
         setStatus("Your message was sent.");
         setStatusTone("success");
+        setSuccessOpen(true);
       } else {
         setStatus(result.message);
         setStatusTone("error");
@@ -69,13 +73,15 @@ export function ContactForm() {
         </div>
         <input type="text" name="website" hidden autoComplete="off" />
         <div className={styles.formFooter}>
-          <Button type="submit" disabled={!ready || sending} className={styles.sendButton}>
+          <Button ref={submitButton} type="submit" disabled={!ready || sending} className={styles.sendButton}>
             {sending ? "Sending…" : "Send message"} <svg className={styles.sendIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M21 3 10 14" strokeLinecap="round" strokeLinejoin="round" /><path d="m21 3-7 18-4-7-7-4 18-7Z" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </Button>
         </div>
         <p className={styles.status} data-tone={statusTone ?? undefined} role="status">{status}</p>
         <noscript><p>Please use the email link if JavaScript is disabled.</p></noscript>
       </form>
+      <ContactSuccessDialog open={successOpen} onOpenChange={setSuccessOpen}
+        onReturnFocus={() => submitButton.current?.focus()} />
     </div>
   );
 }

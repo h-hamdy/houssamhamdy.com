@@ -1,4 +1,5 @@
 import { ExternalArrow } from "@/components/ui/external-arrow";
+import { ImageViewer } from "@/components/mdx/image-viewer";
 import { TechnologyStack } from "@/components/technologies/technology-stack";
 import { TableOfContents } from "@/components/mdx/table-of-contents";
 import type { Metadata } from "next";
@@ -34,7 +35,7 @@ export default async function ProjectPage({params}:Props){
  {p.collaborators?.length? <div><dt className="font-semibold">Collaborators</dt><dd>{p.collaborators.join(", ")}</dd></div>:null}
  </dl>
 
- {p.cover&&<figure className="mt-6"><img src={p.cover} alt={`${p.title} overview`}/></figure>}
+ {p.cover&&<figure className="mt-6"><ImageViewer src={p.cover} alt={`${p.title} overview`}><img src={p.cover} alt={`${p.title} overview`}/></ImageViewer></figure>}
  </header>
  <div className="case-study-layout mt-10 border-t border-border pt-8">
  <TableOfContents entries={toc}/>
