@@ -1,6 +1,6 @@
 // Contact details from the owner's CV and supplied profile links.
 export const contact = {
-  email: "houssamhamdy223@gmail.com",
+  email: "contact@houssamhamdy.com",
   github: "https://github.com/h-hamdy",
   linkedin: "https://www.linkedin.com/in/houssam-hamdy/",
   discord: "https://discord.com/users/854079909911068722",
