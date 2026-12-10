@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { SiteNavigation } from "@/components/layout/site-navigation";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { AmbientSoundToggle } from "@/components/layout/ambient-sound-toggle";
 
 export function SiteHeader() {
   return (
@@ -13,7 +12,6 @@ export function SiteHeader() {
         </Link>
         <div className="flex shrink-0 items-center gap-1 sm:gap-4">
           <SiteNavigation />
-          <AmbientSoundToggle />
           <ThemeToggle />
         </div>
       </Container>
